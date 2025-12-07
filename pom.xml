@@ -66,6 +66,25 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
+			<!-- SpotBugs 插件 -->
+			<plugin>
+				<groupId>com.github.spotbugs</groupId>
+				<artifactId>spotbugs-maven-plugin</artifactId>
+				<version>4.9.8.0</version>
+				<configuration>
+					<effort>Max</effort> <!-- 分析努力程度：Min、Default、Max -->
+					<threshold>Low</threshold> <!-- 报告阈值：Low、Medium、High -->
+					<failOnError>true</failOnError> <!-- 发现错误时是否构建失败 -->
+					<xmlOutput>true</xmlOutput> <!-- 生成XML报告 -->
+				</configuration>
+				<dependencies>
+					<dependency>
+						<groupId>com.github.spotbugs</groupId>
+						<artifactId>spotbugs</artifactId>
+						<version>4.9.8</version>
+					</dependency>
+				</dependencies>
+			</plugin>
 		</plugins>
 	</build>
 </project>
