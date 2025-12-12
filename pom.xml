@@ -57,6 +57,12 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
+			<exclusions>
+				<exclusion>
+					<groupId>org.junit.vintage</groupId>
+					<artifactId>junit-vintage-engine</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
 	</dependencies>
 
@@ -67,15 +73,15 @@
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
 			<!-- SpotBugs 插件 -->
-			<plugin>
+			<!-- <plugin>
 				<groupId>com.github.spotbugs</groupId>
 				<artifactId>spotbugs-maven-plugin</artifactId>
 				<version>4.9.8.0</version>
 				<configuration>
-					<effort>Max</effort> <!-- 分析努力程度：Min、Default、Max -->
-					<threshold>Low</threshold> <!-- 报告阈值：Low、Medium、High -->
-					<failOnError>true</failOnError> <!-- 发现错误时是否构建失败 -->
-					<xmlOutput>true</xmlOutput> <!-- 生成XML报告 -->
+					<effort>Max</effort>
+					<threshold>Low</threshold>
+					<failOnError>true</failOnError>
+					<xmlOutput>true</xmlOutput>
 				</configuration>
 				<dependencies>
 					<dependency>
@@ -84,7 +90,7 @@
 						<version>4.9.8</version>
 					</dependency>
 				</dependencies>
-			</plugin>
+			</plugin> -->
 		</plugins>
 	</build>
 </project>

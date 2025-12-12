@@ -23,6 +23,7 @@ public class UserService {
             || phone == null || phone.trim().isEmpty()
             || isUsernameExists(username)
             || isEmailExists(email)
+            || !ValidationUtil.isValidUsername(username)
             || !ValidationUtil.isValidEmail(email)
             || !ValidationUtil.isValidPhone(phone)
         ) {
