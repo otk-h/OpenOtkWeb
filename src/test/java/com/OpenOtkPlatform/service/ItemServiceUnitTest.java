@@ -22,7 +22,7 @@ import static org.mockito.Mockito.*;
  * 重点测试库存管理功能（reduceStock和increaseStock方法）
  */
 @ExtendWith(MockitoExtension.class)
-class ItemServiceTest {
+class ItemServiceUnitTest {
     
     @Mock
     private ItemRepository itemRepository;

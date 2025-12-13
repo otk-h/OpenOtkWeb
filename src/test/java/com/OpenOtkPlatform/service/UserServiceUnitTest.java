@@ -20,7 +20,7 @@ import static org.mockito.Mockito.*;
  * 重点测试用户注册功能(register方法)
  */
 @ExtendWith(MockitoExtension.class)
-class UserServiceTest {
+class UserServiceUnitTest {
     
     @Mock
     private UserRepository userRepository;

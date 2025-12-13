@@ -70,6 +70,35 @@
 				</exclusion>
 			</exclusions>
 		</dependency>
+		
+		<!-- JQF (Java QuickCheck + Zest) for fuzz testing -->
+		<dependency>
+			<groupId>edu.berkeley.cs.jqf</groupId>
+			<artifactId>jqf-fuzz</artifactId>
+			<version>1.9</version>
+			<scope>test</scope>
+		</dependency>
+		
+		<!-- REST Assured for API testing -->
+		<dependency>
+			<groupId>io.rest-assured</groupId>
+			<artifactId>rest-assured</artifactId>
+			<scope>test</scope>
+		</dependency>
+		
+		<!-- JSON Path for JSON assertions -->
+		<dependency>
+			<groupId>io.rest-assured</groupId>
+			<artifactId>json-path</artifactId>
+			<scope>test</scope>
+		</dependency>
+		
+		<!-- XML Path for XML assertions -->
+		<dependency>
+			<groupId>io.rest-assured</groupId>
+			<artifactId>xml-path</artifactId>
+			<scope>test</scope>
+		</dependency>
 	</dependencies>
 
 	<build>
@@ -145,6 +174,13 @@
 						<version>4.9.8</version>
 					</dependency>
 				</dependencies>
+			</plugin>
+			
+			<!-- JQF Maven Plugin for fuzzing -->
+			<plugin>
+				<groupId>edu.berkeley.cs.jqf</groupId>
+				<artifactId>jqf-maven-plugin</artifactId>
+				<version>1.9</version>
 			</plugin>
 		</plugins>
 	</build>
