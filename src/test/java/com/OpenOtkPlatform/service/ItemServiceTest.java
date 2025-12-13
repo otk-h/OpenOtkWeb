@@ -20,7 +20,6 @@ import static org.mockito.Mockito.*;
 /**
  * ItemService单元测试
  * 重点测试库存管理功能（reduceStock和increaseStock方法）
- * 目标：测试用例达到10条以上，覆盖率达到80%以上
  */
 @ExtendWith(MockitoExtension.class)
 class ItemServiceTest {
@@ -155,7 +154,6 @@ class ItemServiceTest {
         // 模拟商品存在且有足够库存
         when(itemRepository.findById(1L)).thenReturn(Optional.of(testItem));
         
-        // 使用数组捕获保存的商品
         final Item[] savedItemHolder = new Item[1];
         when(itemRepository.save(any(Item.class))).thenAnswer(invocation -> {
             Item savedItem = invocation.getArgument(0);
@@ -263,7 +261,6 @@ class ItemServiceTest {
         testItem.setAvailable(false);
         when(itemRepository.findById(1L)).thenReturn(Optional.of(testItem));
         
-        // 使用数组捕获保存的商品
         final Item[] savedItemHolder = new Item[1];
         when(itemRepository.save(any(Item.class))).thenAnswer(invocation -> {
             Item savedItem = invocation.getArgument(0);

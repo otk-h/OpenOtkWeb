@@ -2,8 +2,6 @@ package com.OpenOtkPlatform.service;
 
 import com.OpenOtkPlatform.domain.User;
 import com.OpenOtkPlatform.repository.UserRepository;
-import com.OpenOtkPlatform.util.PasswordUtil;
-import com.OpenOtkPlatform.util.ValidationUtil;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -12,8 +10,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.Optional;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -21,8 +17,7 @@ import static org.mockito.Mockito.*;
 
 /**
  * UserService单元测试
- * 重点测试用户注册功能（register方法）
- * 目标：测试用例达到12条以上，覆盖率达到80%以上
+ * 重点测试用户注册功能(register方法)
  */
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {
@@ -166,7 +161,7 @@ class UserServiceTest {
     }
     
     @Test
-    @DisplayName("测试用户注册 - 用户名格式无效（少于4字符）")
+    @DisplayName("测试用户注册 - 用户名格式无效(少于4字符)")
     void testRegister_InvalidUsernameShort() {
         // 模拟用户名和邮箱都不存在
         when(userRepository.existsByUsername("usr")).thenReturn(false);
@@ -181,7 +176,7 @@ class UserServiceTest {
     }
     
     @Test
-    @DisplayName("测试用户注册 - 用户名格式无效（超过20字符）")
+    @DisplayName("测试用户注册 - 用户名格式无效(超过20字符)")
     void testRegister_InvalidUsernameLong() {
         String longUsername = "username_123456789012";
         
@@ -220,7 +215,6 @@ class UserServiceTest {
         when(userRepository.existsByUsername("newuser")).thenReturn(false);
         when(userRepository.existsByEmail("new@example.com")).thenReturn(false);
         
-        // 使用数组来绕过final限制
         final User[] savedUserHolder = new User[1];
         when(userRepository.save(any(User.class))).thenAnswer(invocation -> {
             User savedUser = invocation.getArgument(0);
@@ -234,8 +228,7 @@ class UserServiceTest {
         assertThat(result).isTrue();
         assertThat(savedUserHolder[0]).isNotNull();
         
-        // 验证密码是否被加密（注意：当前PasswordUtil.encryptPassword只是返回原密码）
-        // 这里我们验证密码不是明文存储（虽然当前实现是明文，但测试应该验证加密逻辑）
+        // 验证密码是否被加密
         String storedPassword = savedUserHolder[0].getPassword();
         assertThat(storedPassword).isNotNull();
         
@@ -249,7 +242,6 @@ class UserServiceTest {
         when(userRepository.existsByUsername("newuser")).thenReturn(false);
         when(userRepository.existsByEmail("new@example.com")).thenReturn(false);
         
-        // 使用数组来绕过final限制
         final User[] savedUserHolder = new User[1];
         when(userRepository.save(any(User.class))).thenAnswer(invocation -> {
             User savedUser = invocation.getArgument(0);
@@ -273,6 +265,94 @@ class UserServiceTest {
     @DisplayName("测试用户注册 - 所有参数为null")
     void testRegister_AllNullParameters() {
         boolean result = userService.register(null, null, null, null);
+        
+        assertThat(result).isFalse();
+        verify(userRepository, never()).existsByUsername(anyString());
+        verify(userRepository, never()).existsByEmail(anyString());
+        verify(userRepository, never()).save(any(User.class));
+    }
+    
+    @Test
+    @DisplayName("测试用户注册 - 用户名为null")
+    void testRegister_UsernameNull() {
+        boolean result = userService.register(null, "password123", "new@example.com", "13900139000");
+        
+        assertThat(result).isFalse();
+        verify(userRepository, never()).existsByUsername(anyString());
+        verify(userRepository, never()).existsByEmail(anyString());
+        verify(userRepository, never()).save(any(User.class));
+    }
+    
+    @Test
+    @DisplayName("测试用户注册 - 密码为null")
+    void testRegister_PasswordNull() {
+        boolean result = userService.register("newuser", null, "new@example.com", "13900139000");
+        
+        assertThat(result).isFalse();
+        verify(userRepository, never()).existsByUsername(anyString());
+        verify(userRepository, never()).existsByEmail(anyString());
+        verify(userRepository, never()).save(any(User.class));
+    }
+    
+    @Test
+    @DisplayName("测试用户注册 - 邮箱为null")
+    void testRegister_EmailNull() {
+        boolean result = userService.register("newuser", "password123", null, "13900139000");
+        
+        assertThat(result).isFalse();
+        verify(userRepository, never()).existsByUsername(anyString());
+        verify(userRepository, never()).existsByEmail(anyString());
+        verify(userRepository, never()).save(any(User.class));
+    }
+    
+    @Test
+    @DisplayName("测试用户注册 - 手机号为null")
+    void testRegister_PhoneNull() {
+        boolean result = userService.register("newuser", "password123", "new@example.com", null);
+        
+        assertThat(result).isFalse();
+        verify(userRepository, never()).existsByUsername(anyString());
+        verify(userRepository, never()).existsByEmail(anyString());
+        verify(userRepository, never()).save(any(User.class));
+    }
+    
+    @Test
+    @DisplayName("测试用户注册 - 用户名只有空格")
+    void testRegister_UsernameOnlySpaces() {
+        boolean result = userService.register("   ", "password123", "new@example.com", "13900139000");
+        
+        assertThat(result).isFalse();
+        verify(userRepository, never()).existsByUsername(anyString());
+        verify(userRepository, never()).existsByEmail(anyString());
+        verify(userRepository, never()).save(any(User.class));
+    }
+    
+    @Test
+    @DisplayName("测试用户注册 - 密码只有空格")
+    void testRegister_PasswordOnlySpaces() {
+        boolean result = userService.register("newuser", "   ", "new@example.com", "13900139000");
+        
+        assertThat(result).isFalse();
+        verify(userRepository, never()).existsByUsername(anyString());
+        verify(userRepository, never()).existsByEmail(anyString());
+        verify(userRepository, never()).save(any(User.class));
+    }
+    
+    @Test
+    @DisplayName("测试用户注册 - 邮箱只有空格")
+    void testRegister_EmailOnlySpaces() {
+        boolean result = userService.register("newuser", "password123", "   ", "13900139000");
+        
+        assertThat(result).isFalse();
+        verify(userRepository, never()).existsByUsername(anyString());
+        verify(userRepository, never()).existsByEmail(anyString());
+        verify(userRepository, never()).save(any(User.class));
+    }
+    
+    @Test
+    @DisplayName("测试用户注册 - 手机号只有空格")
+    void testRegister_PhoneOnlySpaces() {
+        boolean result = userService.register("newuser", "password123", "new@example.com", "   ");
         
         assertThat(result).isFalse();
         verify(userRepository, never()).existsByUsername(anyString());

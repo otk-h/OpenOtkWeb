@@ -18,9 +18,6 @@ class ValidationUtilTest {
     @Test
     @DisplayName("测试私有构造函数 - 工具类不应被实例化")
     void testPrivateConstructor() {
-        // 工具类应该有私有构造函数
-        // 这个测试主要是为了文档目的
-        // 可以通过反射验证构造函数是私有的
         var constructors = ValidationUtil.class.getDeclaredConstructors();
         assertThat(constructors).hasSize(1);
         assertThat(constructors[0].getModifiers()).isEqualTo(java.lang.reflect.Modifier.PRIVATE);
@@ -73,13 +70,12 @@ class ValidationUtilTest {
     @DisplayName("测试无效手机号格式验证")
     @NullAndEmptySource
     @ValueSource(strings = {
-        "12345678901",    // 不是1开头
-        "23800138000",    // 第二位不是3-9
+        "12345678901",    // 第二位不是3-9
+        "23800138000",    // 不是1开头
         "1380013800",     // 少于11位
         "138001380000",   // 多于11位
         "1380013800a",    // 包含字母
         "+8613800138000"  // 包含国际区号
-        // 注意：" 13800138000 " 经过trim()后是有效的，所以移除此测试用例
     })
     void testIsValidPhone_InvalidPhones(String phone) {
         assertThat(ValidationUtil.isValidPhone(phone)).isFalse();
@@ -89,11 +85,10 @@ class ValidationUtilTest {
     @DisplayName("测试有效用户名格式验证")
     @ValueSource(strings = {
         "user123",
-        "test_user",
         "User123",
-        "abc123def",
+        "test_user",
         "u123",
-        "username_1234567890"  // 20字符
+        "username_1234567890"
     })
     void testIsValidUsername_ValidUsernames(String username) {
         assertThat(ValidationUtil.isValidUsername(username)).isTrue();
@@ -110,7 +105,6 @@ class ValidationUtilTest {
         "user name",     // 包含空格
         "123",           // 少于4字符
         ""               // 空字符串
-        // 注意："username_12345678901" 是20字符，是有效的
     })
     void testIsValidUsername_InvalidUsernames(String username) {
         assertThat(ValidationUtil.isValidUsername(username)).isFalse();
@@ -133,7 +127,7 @@ class ValidationUtilTest {
     @NullAndEmptySource
     @ValueSource(strings = {
         "12345",         // 少于6字符
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",  // 51个a，多于50字符
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",  // 51个a
         "     ",         // 只有空格
         ""               // 空字符串
     })

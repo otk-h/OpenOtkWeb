@@ -8,18 +8,19 @@ import java.util.Date;
  * 日志记录器 - 观察者模式
  */
 public class Logger {
-    private static Logger instance;
     private List<LogObserver> observers;
     
     private Logger() {
         this.observers = new ArrayList<>();
     }
     
+    // 静态内部类实现线程安全的单例
+    private static class LoggerHolder {
+        private static final Logger INSTANCE = new Logger();
+    }
+    
     public static Logger getInstance() {
-        if (instance == null) {
-            instance = new Logger();
-        }
-        return instance;
+        return LoggerHolder.INSTANCE;
     }
     
     public void addObserver(LogObserver observer) {

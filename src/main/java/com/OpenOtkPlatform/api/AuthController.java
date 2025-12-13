@@ -205,7 +205,8 @@ public class AuthController {
         public LoginResponse(boolean success, String message, User user) {
             this.success = success;
             this.message = message;
-            this.user = user;
+            // 创建防御性拷贝
+            this.user = user != null ? createDefensiveCopy(user) : null;
         }
         
         // getters and setters
@@ -213,7 +214,31 @@ public class AuthController {
         public void setSuccess(boolean success) { this.success = success; }
         public String getMessage() { return message; }
         public void setMessage(String message) { this.message = message; }
-        public User getUser() { return user; }
-        public void setUser(User user) { this.user = user; }
+        public User getUser() { 
+            // 返回防御性拷贝
+            return user != null ? createDefensiveCopy(user) : null;
+        }
+        public void setUser(User user) { 
+            // 存储防御性拷贝
+            this.user = user != null ? createDefensiveCopy(user) : null;
+        }
+        
+        // 创建User对象的防御性拷贝
+        private User createDefensiveCopy(User original) {
+            if (original == null) {
+                return null;
+            }
+            User copy = new User();
+            copy.setId(original.getId());
+            copy.setUsername(original.getUsername());
+            copy.setPassword(original.getPassword());
+            copy.setEmail(original.getEmail());
+            copy.setPhone(original.getPhone());
+            copy.setBalance(original.getBalance());
+            // Date字段已经通过getter方法返回防御性拷贝
+            copy.setCreateTime(original.getCreateTime());
+            copy.setUpdateTime(original.getUpdateTime());
+            return copy;
+        }
     }
 }

@@ -91,11 +91,11 @@ public class SystemLog {
     }
     
     public Date getCreateTime() {
-        return createTime;
+        return createTime != null ? new Date(createTime.getTime()) : null;
     }
     
     public void setCreateTime(Date createTime) {
-        this.createTime = createTime;
+        this.createTime = createTime != null ? new Date(createTime.getTime()) : null;
     }
     
     public boolean isUserOperation() {

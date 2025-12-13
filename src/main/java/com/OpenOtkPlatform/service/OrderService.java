@@ -2,6 +2,7 @@ package com.OpenOtkPlatform.service;
 
 import com.OpenOtkPlatform.domain.Order;
 import com.OpenOtkPlatform.repository.OrderRepository;
+import com.OpenOtkPlatform.util.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -31,6 +32,7 @@ public class OrderService {
             itemService.reduceStock(itemId, quantity.intValue());
             return savedOrder;
         } catch (Exception e) {
+            Logger.getInstance().error("Failed to create order: " + e.getMessage());
             return null;
         }
     }
@@ -72,6 +74,7 @@ public class OrderService {
             orderRepository.save(order);
             return true;
         } catch (Exception e) {
+            Logger.getInstance().error("Failed to update order status: " + e.getMessage());
             return false;
         }
     }
@@ -92,6 +95,7 @@ public class OrderService {
             orderRepository.save(order);
             return true;
         } catch (Exception e) {
+            Logger.getInstance().error("Failed to cancel order: " + e.getMessage());
             return false;
         }
     }
@@ -111,6 +115,7 @@ public class OrderService {
             orderRepository.save(order);
             return true;
         } catch (Exception e) {
+            Logger.getInstance().error("Failed to confirm order: " + e.getMessage());
             return false;
         }
     }
@@ -130,6 +135,7 @@ public class OrderService {
             orderRepository.save(order);
             return true;
         } catch (Exception e) {
+            Logger.getInstance().error("Failed to complete order: " + e.getMessage());
             return false;
         }
     }
